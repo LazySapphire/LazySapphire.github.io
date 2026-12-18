@@ -1,0 +1,55 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>{{ .Title }}</title>
+  <meta name="description" content="{{ .Description }}">
+  <link rel="canonical" href="{{ .Permalink }}">
+  <meta property="og:title" content="{{ .Title }}">
+  <meta property="og:url" content="{{ .Permalink }}">
+  <meta property="og:type" content="website">
+  <meta property="og:image" content="{{ (.Resources.Get .Params.cover).Permalink }}">
+  <meta name="twitter:card" content="summary_large_image">
+  {{ with resources.Get "css/pianospline.css" | minify | fingerprint }}
+  <link rel="stylesheet" href="{{ .RelPermalink }}">
+  {{ end }}
+  {{ with resources.Get "js/pianospline.js" | minify | fingerprint }}
+  <script src="{{ .RelPermalink }}" defer></script>
+  {{ end }}
+</head>
+<body>
+  <main>
+    <div>
+      <h1 aria-label="{{ .Title }}">
+        <span class="wordmark">Piano<i>Spline</i></span>
+        {{ strings.TrimPrefix "PianoSpline: " .Title }}
+      </h1>
+      <div class="actions">
+        <button disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linejoin="round" stroke-linecap="round">
+            <path d="M5 2h9l5 5v15H5zM13 2v6h6M9 12h6m-6 4h6"/>
+          </svg>
+          <span>arXiv<small>Coming soon</small></span>
+        </button>
+        <button disabled>
+          <svg viewBox="0 0 24 24" aria-hidden="true" fill="currentColor">
+            <path d="M12 .297C5.37.297 0 5.67 0 12.297c0 5.303 3.438 9.8 8.205 11.385.6.113.82-.258.82-.577 0-.285-.01-1.04-.015-2.04-3.338.724-4.043-1.61-4.043-1.61-.546-1.387-1.333-1.757-1.333-1.757-1.09-.745.083-.73.083-.73 1.205.085 1.838 1.236 1.838 1.236 1.07 1.835 2.809 1.305 3.495.998.108-.776.418-1.305.762-1.605-2.665-.303-5.466-1.332-5.466-5.931 0-1.31.468-2.381 1.235-3.221-.135-.303-.54-1.523.105-3.176 0 0 1.005-.322 3.3 1.23a11.52 11.52 0 0 1 6 0c2.28-1.552 3.285-1.23 3.285-1.23.645 1.653.24 2.873.12 3.176.765.84 1.23 1.911 1.23 3.221 0 4.609-2.805 5.625-5.475 5.921.42.36.81 1.096.81 2.22 0 1.606-.015 2.896-.015 3.286 0 .315.21.69.825.57C20.565 22.092 24 17.592 24 12.297c0-6.627-5.373-12-12-12"/>
+          </svg>
+          <span>GitHub<small>Coming soon</small></span>
+        </button>
+      </div>
+    </div>
+    <div class="film">
+      <video controls playsinline preload="none" width="720" height="816" poster="{{ .Params.cover }}" src="passacaglia.mp4"
+             aria-label="Passacaglia. Robot performance above, simulation below. Piano audio.">
+        <a href="passacaglia.mp4">Watch Passacaglia</a>
+      </video>
+      <button class="play" hidden aria-label="Play Passacaglia">
+        <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4.5v15L20 12Z"/></svg>
+        <span>Passacaglia</span><span>1:50</span>
+      </button>
+    </div>
+  </main>
+</body>
+</html>
