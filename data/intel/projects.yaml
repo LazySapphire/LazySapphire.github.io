@@ -1,0 +1,92 @@
+# entries 关联合并前已有的站内页面和综述链接。新增动态可直接写 projects。
+# 项目标签向下应用到所有版本。单次突破只标在对应动态上。
+being-h:
+  name: Being-H
+  tags: [wam, embodied-ai]
+  entries:
+    - https://research.beingbeyond.com/being-h05
+    - /paper-briefs/being-h07-2605-00078/
+    - /resources/being-h08/
+fast-wam:
+  name: Fast-WAM
+  tags: [wam]
+  entries: [/paper-briefs/fast-wam-2603-16666/]
+faster-wam:
+  name: Faster-WAM
+  tags: [wam]
+  entries: [/paper-briefs/faster-wam-2608-02365/]
+poke-robot:
+  name: 破壳机器人
+  tags: [wam]
+  entries: [/resources/poke-robot-uag-wam/]
+dreamx-phi:
+  name: DreamX-Phi
+  tags: [ac-wm]
+  entries: [/papers/dreamx-phi-2608-13489/, /notes/2026-08-20-action-conditioned-world-models/]
+rp1m:
+  name: RP1M
+  tags: [piano-playing, dexterous-hand]
+  entries: [/papers/rp1m-2408-11048/]
+omnipianist:
+  name: OmniPianist
+  tags: [piano-playing, dexterous-hand]
+  entries: [/papers/omnipianist-2511-02504/]
+furelise:
+  name: FürElise
+  tags: [motion, piano-playing]
+  entries: [/papers/furelise-2410-05791/]
+pianovam:
+  name: PianoVAM
+  tags: [dataset, piano-playing]
+  entries: [/papers/pianovam-2509-08800/]
+heracles:
+  name: Heracles
+  tags: [humanoid-control]
+  entries: [/papers/heracles-2603-27756/]
+mugen:
+  name: MuGen
+  tags: [humanoid-control]
+  entries: [/papers/mugen-2605-24592/]
+parc:
+  name: PARC
+  tags: [motion]
+  entries: [/papers/parc-2025/]
+genesis-piano:
+  name: Genesis AI · 灵巧手钢琴
+  tags: [dexterous-hand, piano-playing]
+real2worlds2real:
+  name: Real2Worlds2Real
+  tags: [real2sim, sim2real, robot-learning, agent]
+skydive:
+  name: Skydive
+  tags: [computer-use, agent]
+freefall:
+  name: Freefall
+  tags: [computer-use, agent, linux]
+sharpadex:
+  name: SharpaDex
+  tags: [dataset, dexterous-hand, tactile, bimanual-manipulation]
+simduoreal:
+  name: SimDuoReal
+  tags: [dexterous-hand, bimanual-manipulation, sim2real, object-pose]
+foundationpose:
+  name: FoundationPose
+  tags: [object-pose, computer-vision]
+i-jepa:
+  name: I-JEPA
+  tags: [jepa, representation, self-supervised-learning, computer-vision]
+mc-jepa:
+  name: MC-JEPA
+  tags: [jepa, representation, self-supervised-learning, computer-vision]
+v-jepa:
+  name: V-JEPA
+  tags: [jepa, v-jepa, representation, self-supervised-learning, video-understanding]
+lejepa:
+  name: LeJEPA
+  tags: [jepa, representation, self-supervised-learning]
+vl-jepa:
+  name: VL-JEPA
+  tags: [jepa, representation, vision-language, multimodal]
+dexskydive:
+  name: DexSkydive
+  tags: [dexterous-hand, computer-use, dexterous-manipulation, agent]

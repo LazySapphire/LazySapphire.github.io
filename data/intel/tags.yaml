@@ -1,0 +1,60 @@
+# 稳定标识用于链接。别名同义，相关但不同的概念分开标注。
+wam: {name: 世界动作模型, aliases: [world-action-model]}
+ac-wm: {name: 动作条件世界模型, aliases: [action-conditioned-world-model]}
+robotics: {name: 机器人, aliases: [robotic]}
+piano-playing: {name: 机器人钢琴, aliases: [pianist]}
+dexterous-hand: {name: 灵巧手, entries: [/resources/being-h08/]}
+dexterous-manipulation: {name: 灵巧操作}
+tactile: {name: 触觉}
+motion: {name: 动作合成}
+humanoid-control: {name: 人形控制}
+reinforcement-learning: {name: 强化学习, aliases: [rl]}
+imitation-learning: {name: 模仿学习}
+dataset: {name: 数据集}
+action-injection: {name: 动作注入}
+flow-matching: {name: 流匹配}
+latent-wam: {name: 隐式 WAM}
+robot-learning: {name: 机器人学习}
+embodied-ai: {name: 具身智能}
+world-model: {name: 世界模型}
+agent: {name: 智能体, aliases: [ai-agent]}
+computer-use: {name: 桌面智能体, aliases: [computer use, desktop-agent, 电脑操作]}
+linux: {name: Linux}
+windows: {name: Windows}
+macos: {name: macOS}
+wayland: {name: Wayland}
+multimodal: {name: 多模态}
+synthetic-data: {name: 合成数据}
+robot-manipulation: {name: 机器人操作}
+real2sim: {name: 真实场景重建, aliases: [real-to-sim]}
+sim2real:
+  name: 仿真到真机
+  aliases: [sim-to-real, 仿真迁移]
+  entries: [/papers/heracles-2603-27756/, /papers/mugen-2605-24592/]
+bimanual-manipulation: {name: 双手操作}
+teleoperation: {name: 遥操作, aliases: [teleop]}
+object-pose: {name: 物体位姿, aliases: [6D 位姿, 6D pose, object pose]}
+computer-vision: {name: 计算机视觉, aliases: [computer vision]}
+jepa:
+  name: JEPA 表征
+  aliases: [联合嵌入预测架构, joint embedding predictive architecture, joint-embedding predictive architecture]
+  entries:
+    - /papers/dreamx-phi-2608-13489/
+    - /notes/2026-08-20-action-conditioned-world-models/
+    - /surveys/ac-wm/
+v-jepa:
+  name: V-JEPA
+  aliases: [vjepa]
+  entries: [/notes/2026-08-20-action-conditioned-world-models/]
+v-jepa-2: {name: V-JEPA 2, aliases: [v-jepa2, vjepa2, V-JEPA 2.0]}
+v-jepa-2-1: {name: V-JEPA 2.1, aliases: [v-jepa2.1, vjepa2.1]}
+representation: {name: 表征学习, aliases: [representation-learning, representation learning]}
+self-supervised-learning: {name: 自监督学习, aliases: [self-supervised, 自监督]}
+optical-flow: {name: 光流}
+image-representation: {name: 图像表征}
+video-understanding: {name: 视频理解}
+dense-features: {name: 稠密特征, aliases: [dense features]}
+vision-language: {name: 视觉语言}
+in-hand-manipulation: {name: 手内操作}
+mujoco: {name: MuJoCo}
+demo: {name: 演示}

@@ -1,0 +1,242 @@
+.intel-bar [data-view=graph] { display: inline-flex; align-items: center; gap: .38rem; }
+.intel-bar [data-view=graph] svg { width: 1.05em; height: 1.05em; }
+.intel {
+  --net-0: #1479ce;
+  --net-1: #009575;
+  --net-2: #8360d1;
+  --net-3: #d57c16;
+  --net-4: #ce5271;
+  --net-5: #16899d;
+  --net-6: #b23b99;
+  --net-7: #7e8a18;
+  --net-8: #976043;
+}
+:root[data-theme=dark] .intel {
+  --net-0: #69acff;
+  --net-1: #35d6a2;
+  --net-2: #b691fc;
+  --net-3: #f8ad54;
+  --net-4: #fa829c;
+  --net-5: #54c9e6;
+  --net-6: #ef8bd6;
+  --net-7: #c1d458;
+  --net-8: #e9aa88;
+}
+.intel-network {
+  --plot: var(--surface);
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 1.25rem;
+  align-items: start;
+}
+@media (min-width: 961px) {
+  .intel-network:has(.net-panel:not([hidden])) {
+    grid-template-columns: minmax(0, 1fr) minmax(255px, 27%);
+  }
+}
+.net-figure {
+  min-width: 0;
+  overflow: hidden;
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  background: var(--plot);
+}
+.net-toolbar, .net-actions, .net-key, .net-key span, .net-actions .net-tool {
+  display: flex;
+  align-items: center;
+}
+.net-toolbar {
+  justify-content: space-between;
+  gap: .35rem 1rem;
+  flex-wrap: wrap;
+  padding: .55rem .75rem .55rem 1rem;
+  color: var(--sub);
+  font-size: .82rem;
+  border-bottom: 1px solid var(--line);
+}
+.net-key { flex-wrap: wrap; gap: .35rem 1.1rem; }
+.net-key span { gap: .5rem; }
+.net-key span::before {
+  content: "";
+  background: currentColor;
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+}
+.net-key .net-topic::before { outline: 1px solid currentColor; outline-offset: 2px; }
+.net-key .net-doc::before { transform: rotate(45deg); border-radius: 1px; }
+.net-actions { gap: .2rem; }
+.net-actions .net-tool {
+  justify-content: center;
+  gap: .32rem;
+  padding: 0 .5rem;
+  border-radius: 7px;
+  min-width: 34px;
+  min-height: 34px;
+  color: var(--text);
+  font-weight: 550;
+}
+.net-actions .net-tool:hover, .net-actions .net-tool[aria-pressed=true] {
+  background: var(--tint);
+  color: var(--accent-strong);
+}
+.net-actions .net-tool:disabled { opacity: .45; cursor: default; }
+.net-tool svg { width: 17px; height: 17px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; stroke-linejoin: round; }
+.net-scale { width: 5ch; white-space: nowrap; font-variant-numeric: tabular-nums; text-align: center; }
+.net-guide {
+  display: block;
+  text-align: center;
+  padding: .6rem .3rem;
+  border-top: 1px solid var(--line);
+  color: var(--sub);
+  font-size: .79rem;
+}
+.net-surface {
+  position: relative;
+  height: 502px;
+  overflow: clip;
+  background: radial-gradient(ellipse at 54% 45%, var(--plot) 20%, color-mix(in srgb, var(--net-0) 5%, var(--plot)));
+  isolation: isolate;
+  cursor: grab;
+  touch-action: none;
+  user-select: none;
+  -webkit-user-select: none;
+}
+.net-surface > svg { position: absolute; inset: 0; pointer-events: none; width: 100%; height: 100%; fill: none; stroke-width: 1.7; }
+.net-grid { stroke: var(--muted); stroke-width: .75; opacity: .17; }
+.net-surface line { opacity: var(--weight); }
+.net-surface line.is-direct { opacity: 1; stroke-width: 2.8; }
+.net-surface line.is-muted { opacity: .12; }
+.net-surface .net-wire { pointer-events: stroke; cursor: pointer; stroke: transparent; stroke-width: 14; }
+.net-surface .net-wire:hover + line { opacity: 1; stroke-width: 3.5; }
+.net-surface .net-node {
+  position: absolute;
+  top: -17px;
+  left: -17px;
+  width: 34px;
+  height: 34px;
+  border-radius: 50%;
+  background: none;
+  border: 0;
+  padding: 0;
+  opacity: var(--depth);
+  font-size: .82rem;
+  font-weight: 500;
+  line-height: 1.35;
+}
+.net-surface:active, .net-surface:active * { cursor: grabbing; }
+.net-surface .net-node[inert] { z-index: 0 !important; opacity: calc(var(--depth) * .53); pointer-events: none; }
+.net-surface .net-node.is-muted { opacity: .3; }
+.net-surface:not(.is-moving) .net-node:hover,
+.net-surface .net-node:is(:focus-visible,[aria-pressed=true]) { opacity: 1; z-index: 10000 !important; }
+.net-name, .net-dot { position: absolute; top: 50%; left: 50%; }
+.net-name {
+  padding: 1px 4px;
+  width: max-content;
+  max-width: 160px;
+  text-wrap: balance;
+  color: var(--text);
+  background: color-mix(in srgb, var(--plot) 91%, transparent);
+  border-radius: 5px;
+}
+.net-node.net-topic .net-name {
+  color: color-mix(in srgb, var(--branch) 55%, var(--text));
+  font-size: .96rem;
+  font-weight: 740;
+}
+.net-dot {
+  width: var(--diameter);
+  height: var(--diameter);
+  transform: translate(-50%, -50%);
+  border-radius: 50%;
+  background:
+    radial-gradient(circle at 30% 24%, #fff9, #fff1 32%, transparent 45%, #08193340 77%, #06153699 97%),
+    var(--fill, var(--branch));
+  box-shadow: inset 0 -1px 1px #0a1c3338, 0 2px 4px color-mix(in srgb, var(--branch) 30%, transparent);
+  pointer-events: none;
+}
+.net-doc .net-dot { border-radius: 2px; transform: translate(-50%, -50%) rotate(45deg); }
+.net-topic .net-dot {
+  box-shadow: inset 1px 1px 2px #fffc, 0 0 0 5px color-mix(in srgb, var(--branch) 10%, transparent),
+    0 5px 15px color-mix(in srgb, var(--branch) 37%, transparent);
+}
+.net-topic .net-dot::after {
+  content: "";
+  position: absolute;
+  inset: 28% -40%;
+  transform: rotate(-22deg);
+  border-radius: 50%;
+  border: 1.5px solid color-mix(in srgb, var(--branch) 83%, var(--plot));
+  border-top-color: transparent;
+}
+.net-node:is(:focus-visible,[aria-pressed=true]) .net-dot,
+.net-surface:not(.is-moving) .net-node:hover .net-dot {
+  outline: 2px solid var(--branch);
+  outline-offset: 3px;
+}
+.net-node[aria-pressed=true] .net-name {
+  color: var(--text);
+  background: color-mix(in srgb, var(--branch) 17%, var(--plot));
+  box-shadow: 0 0 0 1px var(--branch);
+}
+.net-panel {
+  max-height: 590px;
+  overflow-y: auto;
+  scrollbar-width: thin;
+  padding: .5rem .65rem;
+}
+.net-panel h2 { font-size: 1.04rem; margin-bottom: .45rem; }
+.net-heading { display: flex; justify-content: space-between; align-items: baseline; gap: .8rem; }
+.net-heading .net-back { flex: none; font-size: .85rem; color: var(--accent); }
+.net-heading .net-back::before { content: "← "; }
+.net-panel .net-source {
+  display: grid;
+  text-align: left;
+  width: 100%;
+  gap: .15rem;
+  padding: .88rem 0;
+  border-top: 1px solid var(--line);
+  font-size: .94rem;
+  font-weight: 580;
+}
+.net-panel small { font-weight: 400; }
+.net-neighbors { display: flex; flex-wrap: wrap; gap: .45rem; margin: .65rem 0 1.35rem; }
+.net-neighbors .net-route {
+  font-size: .83rem;
+  text-align: left;
+  padding: .25rem .55rem;
+  border: 1px solid var(--line);
+  border-left: 3px solid var(--branch);
+  border-radius: 5px;
+  background: var(--surface);
+}
+.net-neighbors .net-route:is(:hover,[aria-pressed=true]) {
+  border-color: var(--branch);
+  background: color-mix(in srgb, var(--branch) 12%, var(--surface));
+}
+.net-proofs > small { display: block; margin-bottom: .45rem; }
+@media (min-width: 961px) and (min-height: 940px) {
+  .net-surface { height: 558px; }
+}
+@media (max-width: 960px) {
+  .net-panel { max-height: none; }
+}
+@media (min-width: 961px) and (max-height: 830px) {
+  .net-surface { height: 438px; }
+  .site-main:has(.intel-network) { padding-top: 1.2rem; }
+  .intel:has(.intel-network) .intel-bar { margin-top: .65rem; }
+  .intel:has(.intel-network) .intel-status { margin: .7rem 0; }
+}
+@media (max-width: 640px) {
+  .intel-bar [data-view=graph] svg { display: none; }
+  .intel-bar nav { font-size: clamp(.74rem, 3.6vw, .88rem); }
+  .net-toolbar { justify-content: center; gap: .35rem; padding: .6rem .35rem .15rem; }
+  .net-key { font-size: .77rem; gap: .4rem 1.1rem; }
+  .net-actions { justify-content: center; width: 100%; }
+  .net-actions .net-tool { min-height: 42px; }
+  .net-surface { height: 500px; }
+  .net-figure .net-guide { font-size: .72rem; }
+  .net-node.net-topic .net-name { font-size: .87rem; }
+  .net-surface .net-node { font-size: .76rem; }
+  .net-node.net-project .net-name { padding-inline: 2px; }
+}

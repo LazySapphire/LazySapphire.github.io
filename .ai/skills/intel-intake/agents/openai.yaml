@@ -1,0 +1,4 @@
+interface:
+  display_name: "个人技术情报库"
+  short_description: "按项目归并公开技术进展和来源，回查多标签"
+  default_prompt: "使用 $intel-intake 将当前材料收录到个人技术情报库。"

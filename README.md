@@ -7,6 +7,7 @@
 ## 仓库结构
 
 - `content/`：公开内容，包含主页、项目、笔记、论文阅读笔记等。
+- `data/intel/`：个人技术情报库的项目、动态、标签和方向观察。
 - `layouts/`：站点模板和页面布局。
 - `assets/`：Hugo 处理的样式和脚本。
 - `static/`：直接发布到站点根目录的静态文件。
@@ -36,6 +37,7 @@ scripts/check-production-artifacts.sh public
 应提交的内容：
 
 - `content/`
+- `data/`
 - `layouts/`
 - `assets/`
 - `static/`
@@ -50,6 +52,16 @@ scripts/check-production-artifacts.sh public
 - `.tmp/`
 - `.cache/`
 - `resources/`
+
+## 个人技术情报库
+
+在本仓库对着一个项目、链接或一组相关资料说「收录一下」即可。同一项目的多次进展归在一起，论文可以只作为来源。整个库都按公开内容维护，私有材料和个人安排不进入库中。收录与推送上线分开处理。
+
+入口沿用 `/collections/`。「方向观察」列出方向名称，点击可浏览该方向的全部资料。「进展时间线」先选方向，再按事件发生日倒序展示进展。从已筛选的资料切换到时间线会沿用所选方向。只有年份或收录日的记录仍可在「全部资料」里找到。点项目名可查看各版本，旧的项目链接也会打开相应资料。每个筛选组合都有可复制的网址。
+
+点「关系图」或访问 `/collections/?view=graph` 查看三维关系图。图中默认只标注方向名。悬停或用 Tab 聚焦方向可展开相关名称，点按可固定并查阅来源。拖动旋转，滚轮或双指缩放，点「复位」回到初始视角。图和列表共用项目、搜索和标签条件。可用 `node --test scripts/tests/intel-graph.mjs` 检查关系归并、投影和小屏布局。
+
+收录规范见 [资料整理指南](docs/guide_资料整理与技能使用指南.md) 和 [收录流程](.ai/skills/intel-intake/SKILL.md)。构建后运行 `node scripts/tests/intel.cjs public` 检查归属、链接、日期和标签。
 
 ## 内容维护
 

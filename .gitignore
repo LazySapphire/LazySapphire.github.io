@@ -3,6 +3,7 @@ tmp/
 .cache/
 public/
 resources/_gen/
+/assets/jsconfig.json
 .hugo_build.lock
 .DS_Store
 Thumbs.db

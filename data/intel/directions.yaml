@@ -1,0 +1,41 @@
+# 每条观察都通过 tag 关联原有资料。新增普通标签不需要在这里建栏目。
+- tag: wam
+  question: 策略执行时，还需要生成未来画面吗？
+  summary: Fast-WAM 在推理时跳过视频生成，Faster-WAM 用浅层动作头读取视频特征。Being-H 则把未来信息压进隐式表示。
+  links: [being-h, fast-wam, faster-wam]
+- tag: dexterous-hand
+  question: 怎样知道手指什么时候碰到了物体？
+  summary: SharpaDex 把十个指尖的受力和形变与视频逐帧对齐。Being-H0.8 还从普通视频估计接触位置和接近程度，为没有触觉传感器的录像补充训练信号。
+  links: [sharpadex, being-h]
+- tag: sim2real
+  question: 在仿真里学会的操作，换一个物体还能做吗？
+  summary: Real2Worlds2Real 从同一段实拍画面扩展出多种仿真场景，研究场景多样性对迁移的影响。SimDuoReal 用同一套双手策略，在真机上测试训练时没见过的物体。
+  links: [real2worlds2real, simduoreal]
+- tag: object-pose
+  question: 怎样把人类示范变成双手能跟随的目标？
+  summary: FoundationPose 能从视频中跟踪物体的位置和朝向。SimDuoReal 用它从人类示范中提取物体轨迹，再挑出一系列目标位姿，交给策略决定双手怎么抓、何时交接。
+  links: [foundationpose, simduoreal]
+- tag: computer-use
+  question: 桌面智能体怎样跟上灵巧手的控制频率？
+  summary: Skydive 通过图形界面操作应用，Freefall 让这项服务也能在 Linux 上使用。DexSkydive 把转笔拆成两步，Skydive 下达指令，仿真中的控制器每 20 毫秒更新一次关节目标。
+  links: [skydive, freefall, dexskydive]
+- tag: ac-wm
+  question: 给定一个动作，物体会怎样响应？
+  summary: DreamX-Phi 生成动作执行后的画面，用冻结的 V-JEPA 约束物体的时空关系。V-JEPA 2-AC 直接预测未来的视觉特征，选择预测结果最接近目标图像特征的动作序列。
+  links: [dreamx-phi, v-jepa]
+- tag: piano-playing
+  question: 机器人如何从单曲走向多曲演奏？
+  summary: RP1M 用自动指法和单曲策略积累轨迹，OmniPianist 用多曲目数据训练统一策略。另一条路线从人类演奏视频恢复手部动作。
+  links: [rp1m, omnipianist, furelise]
+- tag: humanoid-control
+  question: 偏离参考动作后，机器人怎么恢复？
+  summary: Heracles 根据当前状态生成恢复轨迹。MuGen 将动作压缩成可执行的离散技能，研究同一套表示如何兼顾追踪和生成。
+  links: [heracles, mugen]
+- tag: motion
+  question: 生成的动作能在物理环境里执行吗？
+  summary: PARC 用物理跟踪器筛选和修正跑酷动作。FürElise 把类似的问题带到琴键上，手势还需要满足实际的接触和时序要求。
+  links: [parc, furelise]
+- tag: jepa
+  question: 从图像到动作和语言，JEPA 预测的目标怎样变化？
+  summary: I-JEPA 预测被遮挡图块的特征，V-JEPA 把这个问题扩展到视频。给出机器人动作后，V-JEPA 2-AC 可以预测场景接下来会怎样变化。VL-JEPA 则预测回答的语义向量，按需生成文字。
+  links: [i-jepa, mc-jepa, v-jepa, lejepa, vl-jepa]

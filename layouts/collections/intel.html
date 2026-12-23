@@ -1,0 +1,57 @@
+{{ define "main" }}
+  {{- $library := partial "intel-index.html" . -}}
+  <section class="intel" lang="zh-CN">
+    <header class="intel-head">
+      <h1>{{ .Title }}</h1>
+      <label class="intel-search">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><circle cx="10" cy="10" r="6.7"/><path d="m15 15 6 6"/></svg>
+        <input type="search" id="intel-search" placeholder="搜索项目、技术、作者或标签" aria-label="搜索情报库">
+      </label>
+    </header>
+    <div class="intel-bar">
+      <nav aria-label="情报库视图">
+        <a href="?view=overview" data-view="overview">方向观察</a>
+        <a href="?view=graph" data-view="graph"><svg aria-hidden="true" viewBox="0 0 24 24"><path d="m12 2 9 5v10l-9 5-9-5V7ZM3 7l9 5 9-5m-9 5v10"/></svg>关系图</a>
+        <a href="?view=timeline" data-view="timeline">进展时间线</a>
+        <a href="?view=all" data-view="all">全部资料</a>
+      </nav>
+      <button type="button" id="intel-toggle" aria-expanded="false" aria-controls="intel-filters">
+        <svg aria-hidden="true" viewBox="0 0 24 24"><path d="M3 7h4m4 0h10M3 17h10m4 0h4"/><circle cx="9" cy="7" r="2"/><circle cx="15" cy="17" r="2"/></svg>
+        标签筛选
+      </button>
+    </div>
+    <div id="intel-filters" hidden>
+      <div class="intel-filter-head">
+        <input type="search" id="intel-find" placeholder="查找标签或别名" aria-label="查找标签或别名">
+        <span>同时匹配所选标签</span>
+      </div>
+      <div id="intel-options" class="intel-chips"></div>
+    </div>
+    <div class="intel-status">
+      <span id="intel-count" role="status"></span>
+      <div class="intel-chips" id="intel-selected"></div>
+      <button id="intel-reset" type="button" hidden>清除筛选</button>
+    </div>
+    <div id="intel-results"></div>
+    <noscript>
+      <div class="intel-topics">
+        {{ range $library.directions }}
+          <details class="intel-fallback">
+            <summary>{{ (index $library.tags .tag).name }}</summary>
+            <p>{{ .question }}{{ .summary }}</p>
+          </details>
+        {{ end }}
+      </div>
+      <details>
+        <summary>全部资料</summary>
+        <ul>
+          {{ range $library.records }}
+            <li><a href="{{ if .url }}{{ .url }}{{ else }}{{ (index .sources 0).url }}{{ end }}">{{ .title }}</a></li>
+          {{ end }}
+        </ul>
+      </details>
+    </noscript>
+    <nav id="intel-archive" class="intel-archive" aria-label="独立栏目">{{ .Content }}</nav>
+    <script id="intel-data" type="application/json">{{ $library | jsonify | safeJS }}</script>
+  </section>
+{{ end }}

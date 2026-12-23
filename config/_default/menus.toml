@@ -6,8 +6,43 @@ weight = 1
 params.i18n = "nav.home"
 
 [[main]]
+identifier = "collections"
+name = "Tech Library"
+pageRef = "/collections"
+weight = 18
+params.i18n = "nav.collections"
+
+[[main]]
+name = "3D Graph"
+parent = "collections"
+identifier = "intel-graph"
+pageRef = "/collections"
+params.view = "graph"
+weight = 5
+params.i18n = "nav.intel_graph"
+
+[[main]]
+name = "Timeline"
+parent = "collections"
+identifier = "intel-timeline"
+pageRef = "/collections"
+params.view = "timeline"
+weight = 6
+params.i18n = "nav.intel_timeline"
+
+[[main]]
+name = "All Sources"
+parent = "collections"
+identifier = "intel-all"
+pageRef = "/collections"
+params.view = "all"
+weight = 7
+params.i18n = "nav.intel_all"
+
+[[main]]
 identifier = "papers"
 name = "Paper Reading"
+parent = "collections"
 pageRef = "/papers"
 weight = 15
 params.i18n = "nav.reading_notes"
@@ -15,24 +50,10 @@ params.i18n = "nav.reading_notes"
 [[main]]
 identifier = "notes"
 name = "Notes"
+parent = "collections"
 pageRef = "/notes"
 weight = 17
 params.i18n = "nav.notes"
-
-[[main]]
-identifier = "collections"
-name = "Collections"
-pageRef = "/collections"
-weight = 18
-params.i18n = "nav.collections"
-
-[[main]]
-identifier = "resources"
-name = "Resources"
-parent = "collections"
-pageRef = "/resources"
-weight = 18
-params.i18n = "nav.resources"
 
 [[main]]
 identifier = "surveys"
@@ -55,44 +76,6 @@ name = "AI Games"
 pageRef = "/ai-games"
 weight = 22
 params.i18n = "nav.ai_games"
-
-[[main]]
-identifier = "tools"
-name = "Tools"
-parent = "collections"
-pageRef = "/tools"
-weight = 30
-params.i18n = "nav.tools"
-
-[[main]]
-name = "Dev Tools"
-parent = "tools"
-pageRef = "/tools/dev-tools"
-weight = 31
-params.i18n = "nav.dev_tools"
-
-[[main]]
-name = "Utils"
-parent = "tools"
-pageRef = "/tools/utils"
-weight = 32
-params.i18n = "nav.utils"
-
-[[main]]
-identifier = "dexterous-hands"
-name = "Dexterous Hands"
-parent = "collections"
-pageRef = "/collections/dexterous-hands"
-weight = 33
-params.i18n = "nav.dexterous_hands"
-
-[[main]]
-name = "Dexterous Hand Piano - Genesis AI"
-parent = "dexterous-hands"
-url = "https://www.youtube.com/watch?v=OWVLDTvH1Hk"
-weight = 34
-params.external = true
-params.i18n = "nav.genesis_piano"
 
 [[main]]
 identifier = "resume"

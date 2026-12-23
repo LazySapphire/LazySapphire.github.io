@@ -1360,6 +1360,9 @@ h2 {
 
   .site-nav.is-open {
     display: grid;
+    max-height: calc(100vh - 90px);
+    max-height: calc(100dvh - 90px);
+    overflow-y: auto;
   }
 
   .nav-link,

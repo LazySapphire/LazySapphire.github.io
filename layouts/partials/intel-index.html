@@ -1,0 +1,52 @@
+{{- /* Keep the public payload explicit. A survey and its linked page describe the same event. */ -}}
+{{- $cfg := .Site.Data.intel -}}
+{{- $sections := dict "papers" "论文精读" "paper-briefs" "论文速读" "resources" "资料" "surveys" "综述" "notes" "随笔" -}}
+{{- $pages := where .Site.RegularPages "Section" "in" (slice "papers" "paper-briefs" "resources" "surveys" "notes") -}}
+{{- $timeline := dict -}}
+{{- $records := slice -}}
+{{- range where $pages "Section" "surveys" -}}
+  {{- range .Params.timeline_items -}}
+    {{- if .url -}}
+      {{- $timeline = merge $timeline (dict .url .) -}}
+    {{- end -}}
+  {{- end -}}
+{{- end -}}
+{{- range $url, $item := $timeline -}}
+  {{- if hasPrefix $url "https://" -}}
+    {{- $records = $records | append (dict "title" $item.title "kind" "项目" "summary" $item.summary "date" $item.date "sources" (slice (dict "name" "项目页" "url" $url))) -}}
+  {{- end -}}
+{{- end -}}
+{{- range $pages -}}
+  {{- $p := .Params -}}
+  {{- $event := index $timeline .RelPermalink | default dict -}}
+  {{- $links := slice -}}
+  {{- range slice (slice "来源" $p.source_url) (slice "论文" $p.paper_url) (slice "项目页" $p.project_url) (slice "代码" $p.code_url) -}}
+    {{- if index . 1 -}}
+      {{- $links = $links | append (dict "name" (index . 0) "url" (index . 1)) -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $cover := "" -}}
+  {{- if $p.cover -}}
+    {{- with .Resources.GetMatch $p.cover -}}
+      {{- $cover = (.Fit "320x190 webp q82").RelPermalink -}}
+    {{- end -}}
+  {{- end -}}
+  {{- $keywords := slice $p.paper_title $p.source_name $p.arxiv $p.doi $p.venue $p.resource_type $event.badge | append ($p.authors | default slice) -}}
+  {{- $kind := index $sections .Section -}}
+  {{- if eq $p.resource_type "research-report" }}{{ $kind = "报告" }}{{ end -}}
+  {{- $records = $records | append (dict
+    "title" ($p.list_title | default .Title) "kind" $kind "url" .RelPermalink
+    "recorded" (cond .Date.IsZero "" (.Date.Format "2006-01-02")) "date" ($p.published_date | default $event.date)
+    "year" $p.year "summary" (.Description | default $event.summary) "badge" $event.badge
+    "tags" (($p.topics | default slice) | append ($p.tags | default slice))
+    "projects" $p.projects "sources" $links "keywords" $keywords "cover" $cover) -}}
+{{- end -}}
+{{- range $cfg.updates -}}
+  {{- if not (and .title .summary .sources) }}{{ errorf "Incomplete public update: %v" .title }}{{ end -}}
+  {{- $links := slice -}}
+  {{- range .sources -}}
+    {{- $links = $links | append (dict "name" .name "url" .url) -}}
+  {{- end -}}
+  {{- $records = $records | append (dict "title" .title "kind" .kind "date" .date "recorded" .recorded "summary" .summary "tags" .tags "projects" .projects "sources" $links) -}}
+{{- end -}}
+{{- return (dict "records" $records "projects" $cfg.projects "tags" $cfg.tags "directions" $cfg.directions) -}}

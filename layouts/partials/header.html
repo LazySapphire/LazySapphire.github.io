@@ -31,7 +31,7 @@
                     </div>
                   </div>
                 {{ else }}
-                  <a class="nav-child{{ if .Params.external }} external{{ end }}" href="{{ .URL }}"{{ if .Params.external }} target="_blank" rel="noopener noreferrer"{{ end }}>
+                  <a class="nav-child{{ if .Params.external }} external{{ end }}" href="{{ .URL }}{{ with .Params.view }}?view={{ . }}{{ end }}"{{ if .Params.external }} target="_blank" rel="noopener noreferrer"{{ end }}>
                     {{ if .Params.external }}<span class="nav-external-mark" aria-hidden="true">↗</span>{{ end }}
                     <span{{ with .Params.i18n }} data-i18n="{{ . }}"{{ end }}>{{ .Name }}</span>
                   </a>

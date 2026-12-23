@@ -1,0 +1,168 @@
+# 一次进展一条。只有经来源确认的日期才填 date，未知时省略。
+- title: DexSkydive 让桌面智能体指挥灵巧手转笔
+  date: "2026-12-18"
+  recorded: "2026-12-23"
+  projects: [dexskydive]
+  tags: [in-hand-manipulation, mujoco, robotics, demo]
+  kind: 论文与演示
+  summary: 曲线动力学模型（CDM）每 20 毫秒更新一次关节参考曲线，残差策略根据手和笔的状态修正动作。作者在 MuJoCo 中模拟 Wuji Hand 2 转笔，Skydive 直接画曲线时 20 次均失败，改为向 CDM 发送指令后 20 次均成功。
+  sources:
+    - {name: "项目与交互演示", url: "https://gulucaptain.github.io/DexSkydive/"}
+    - {name: "转笔仿真", url: "https://gulucaptain.github.io/DexSkydive/wuji-pen/web/"}
+    - {name: "论文", url: "https://arxiv.org/abs/2612.30130"}
+    - {name: "代码与权重说明", url: "https://github.com/gulucaptain/DexSkydive"}
+
+- title: V-JEPA 2.1 加强局部空间细节和跨帧一致性
+  date: "2026-03-15"
+  recorded: "2026-12-23"
+  projects: [v-jepa]
+  tags: [v-jepa-2-1, dense-features, ac-wm, robot-learning]
+  kind: 论文
+  summary: V-JEPA 2.1 让可见区域和被遮挡区域都参与特征预测，并在编码器的多个中间层施加监督。作者用深度估计等任务检验局部特征，又单独训练了动作条件预测器，在配备平行夹爪的机械臂上评估抓取和放置。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2603.14482"}
+    - {name: "机械臂规划实验", url: "https://arxiv.org/html/2603.14482v3#S3.SS3"}
+    - {name: "代码与模型", url: "https://github.com/facebookresearch/vjepa2#v-jepa-21-pretrained-checkpoints"}
+
+- title: VL-JEPA 先预测回答的语义，再按需生成文字
+  date: "2025-12-11"
+  recorded: "2026-12-23"
+  projects: [vl-jepa]
+  tags: [v-jepa, v-jepa-2, video-understanding]
+  kind: 论文
+  summary: VL-JEPA 用 V-JEPA 2 编码视觉输入，结合问题预测目标文本的连续向量。视频检索可以直接比较向量，需要输出文字时才调用轻量解码器。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2512.10942"}
+    - {name: "模型结构", url: "https://arxiv.org/html/2512.10942v2#S2"}
+
+- title: LeJEPA 用分布约束缓解表征坍塌
+  date: "2025-11-11"
+  recorded: "2026-12-23"
+  projects: [lejepa]
+  tags: [computer-vision]
+  kind: 论文
+  summary: 如果编码器对所有输入都输出相同向量，预测任务也能得到很低的损失。LeJEPA 在预测损失之外加入 SIGReg，让整批样本的表征分布接近各向同性高斯分布，抑制这种退化。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2511.08544"}
+    - {name: "作者代码", url: "https://github.com/galilai-group/lejepa"}
+
+- title: V-JEPA 2 从视频表征走向机械臂规划
+  date: "2025-06-11"
+  recorded: "2026-12-23"
+  projects: [v-jepa]
+  tags: [v-jepa-2, ac-wm, world-model, robot-learning, robotics]
+  kind: 论文
+  summary: V-JEPA 2 先从图像和视频学习视觉表征，再用不到 62 小时的 DROID 机器人数据训练动作条件世界模型 V-JEPA 2-AC。给定目标图像，规划器比较不同动作序列预测的未来特征，在 Franka 机械臂上完成抓取和放置。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2506.09985"}
+    - {name: "代码与模型", url: "https://github.com/facebookresearch/vjepa2"}
+
+- title: V-JEPA 从遮挡视频中学习运动和外观
+  date: "2024-02-15"
+  recorded: "2026-12-23"
+  projects: [v-jepa]
+  tags: [computer-vision]
+  kind: 论文
+  summary: V-JEPA 把同一片区域沿时间轴连续遮住，让模型根据可见内容预测缺失区域的特征，减少从相邻帧直接复制信息的机会。作者冻结编码器，用轻量读出模块评估动作识别和图像分类。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2404.08471"}
+    - {name: "代码与模型", url: "https://github.com/facebookresearch/jepa"}
+
+- title: MC-JEPA 让同一编码器学习物体内容和运动
+  date: "2023-07-24"
+  recorded: "2026-12-23"
+  projects: [mc-jepa]
+  tags: [optical-flow, video-understanding]
+  kind: 论文
+  summary: MC-JEPA 让光流估计和内容表征学习共享编码器，同时学习画面中有什么、它们如何移动。作者分别用光流估计和图像、视频语义分割检验这两种能力。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2307.12698"}
+
+- title: I-JEPA 根据可见图像区域预测被遮挡图块的特征
+  date: "2023-01-19"
+  recorded: "2026-12-23"
+  projects: [i-jepa]
+  tags: [image-representation]
+  kind: 论文
+  summary: I-JEPA 从同一张图像中分散的可见区域提取上下文，预测多个目标图块的表征。作者发现，选取足够大的目标块并保留分布广泛的上下文，有助于学到图像语义。
+  sources:
+    - {name: "论文", url: "https://arxiv.org/abs/2301.08243"}
+    - {name: "代码与模型", url: "https://github.com/facebookresearch/ijepa"}
+
+- title: Freefall v0.16.0 在 Windows 上优先响应本地键鼠
+  date: "2026-12-23"
+  recorded: "2026-12-23"
+  projects: [freefall]
+  tags: [windows, wayland]
+  kind: 版本更新
+  summary: Freefall 是支持 Linux、Windows 和 Android 的第三方开源客户端，使用它仍需账号具备 OpenAI Skydive 访问权限。这个版本允许 Windows 用户在保持连接时暂停操作，也修复了 KDE 多屏环境下的指针定位问题。
+  sources:
+    - {name: "v0.16.0 发布说明", url: "https://github.com/colonelpanic8/freefall/releases/tag/v0.16.0"}
+    - {name: "客户端源码", url: "https://github.com/colonelpanic8/freefall"}
+
+- title: OpenAI 推出实时桌面助手 Skydive
+  date: "2026-12-14"
+  recorded: "2026-12-23"
+  projects: [skydive]
+  tags: [macos, multimodal]
+  kind: 产品发布
+  summary: Skydive 首先在 macOS 版 ChatGPT 中上线。它在操作应用时持续接收桌面视频，用户可以边看边用语音或文字调整指令，也可以移动鼠标接管。
+  sources:
+    - {name: "OpenAI 发布公告", url: "https://openai.com/index/meet-skydive/"}
+    - {name: "Mac 和 Windows 使用说明", url: "https://help.openai.com/en/articles/20001745-using-skydive-on-mac-and-windows"}
+
+- title: Real2Worlds2Real 从一个真实场景构建多种仿真环境
+  date: "2026-11-23"
+  recorded: "2026-12-23"
+  projects: [real2worlds2real]
+  tags: [robotics, robot-manipulation]
+  kind: 论文
+  summary: 在这套 Real2Sim2Real 流程中，智能体从实拍画面重建场景，改变物体和布局，再根据仿真反馈修正场景、训练操作策略。公开仓库提供重建和策略开发工具，具体任务的真机执行代码仍需自行实现。
+  sources:
+    - {name: "项目与演示", url: "https://real2worlds2real.github.io/"}
+    - {name: "论文", url: "https://arxiv.org/abs/2611.31098"}
+    - {name: "代码与发布范围", url: "https://github.com/real2worlds2real/real2worlds2real"}
+
+- title: SimDuoReal 用物体目标位姿引导双手换抓和交接
+  date: "2026-11-07"
+  recorded: "2026-12-23"
+  projects: [simduoreal]
+  tags: [dexterous-manipulation, reinforcement-learning, robot-learning, robotics]
+  kind: 论文
+  summary: SimDuoReal 在仿真中训练双手策略，在真机上用 FoundationPose 和 Cutie 跟踪物体。作者用 VR 指定目标位姿，在四项任务中用训练时没见过的物体测试同一策略，80 次尝试中成功了 61 次。
+  sources:
+    - {name: "真机演示", url: "https://simduoreal.github.io/"}
+    - {name: "论文", url: "https://arxiv.org/abs/2611.10410"}
+    - {name: "示范与位姿跟踪", url: "https://arxiv.org/html/2611.10410v1#S3.SS4"}
+
+- title: SharpaDex v1.0 公开约 300 小时双手遥操作数据
+  date: "2026-10-18"
+  recorded: "2026-12-23"
+  projects: [sharpadex]
+  tags: [teleoperation, dexterous-manipulation, robotics]
+  kind: 数据集
+  summary: 59 项任务共 28,993 条真机示范，可在浏览器里同步回放四路画面、十指受力和触觉图像。LeRobot v2.1 和 v3.0 两种格式对应同一批示范，数据采用 CC BY-NC 4.0 许可。
+  sources:
+    - {name: "项目页", url: "https://sharpadex.sharpa.com.cn/"}
+    - {name: "同步回放", url: "https://sharpadex.sharpa.com.cn/viewer/index.html"}
+    - {name: "数据集与许可", url: "https://huggingface.co/datasets/Sharpa-Robotics/SharpaDex-v1.0"}
+
+- title: FoundationPose 统一新物体的 6D 位姿估计与跟踪
+  date: "2023-12-13"
+  recorded: "2026-12-23"
+  projects: [foundationpose]
+  tags: [robotics, synthetic-data]
+  kind: 论文
+  summary: 给出物体的 CAD 模型或少量参考图像，FoundationPose 就能在 RGB-D 视频中估计并持续跟踪物体的位置和朝向，无需针对该物体微调。两种输入共用后续的位姿估计模块。
+  sources:
+    - {name: "项目与演示", url: "https://nvlabs.github.io/FoundationPose/"}
+    - {name: "论文", url: "https://arxiv.org/abs/2312.08344"}
+    - {name: "代码与权重说明", url: "https://github.com/NVlabs/FoundationPose"}
+
+- title: Genesis AI 灵巧手弹钢琴
+  projects: [genesis-piano]
+  tags: [demo]
+  kind: 演示
+  summary: 灵巧手钢琴演奏视频，收录于本站的灵巧手收藏。
+  sources:
+    - {name: YouTube, url: "https://www.youtube.com/watch?v=OWVLDTvH1Hk"}
