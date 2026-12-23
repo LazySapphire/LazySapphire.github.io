@@ -10,10 +10,12 @@ const index = html.match(/<script\b[^>]*\bid=["']?intel-data\b[^>]*>([\s\S]*?)<\
 assert(index, "Build the site with Hugo before testing the library");
 const { records, projects, tags, directions } = JSON.parse(index[1]);
 const home = read("index.html");
-for (const view of ["graph", "timeline", "all"]) {
+for (const view of ["overview", "graph", "timeline", "all"]) {
   assert(home.includes("/collections/?view=" + view), "Missing library link " + view);
   assert(html.includes("?view=" + view), "Missing view " + view);
 }
+assert.equal((home.match(/href=["']?\/collections\/\?view=overview["'\s>]/g) || []).length, 3,
+  "Header, home button and tile must open the library overview");
 assert(!home.includes("?view=projects") && !html.includes("?view=projects"), "Obsolete project navigation");
 assert(home.includes('href=/projects/') || home.includes('href="/projects/'), "Missing portfolio link");
 

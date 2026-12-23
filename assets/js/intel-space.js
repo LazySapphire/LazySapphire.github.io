@@ -206,7 +206,7 @@ export function orbitCamera(surface, controls, paint) {
       ArrowUp: () => turn(0, -.15), ArrowDown: () => turn(0, .15),
       "+": larger.onclick, "=": larger.onclick, "-": smaller.onclick, Home: restore,
     };
-    if (Object.hasOwn(commands, e.key)) {
+    if (Object.prototype.hasOwnProperty.call(commands, e.key)) {
       e.preventDefault();
       play(false);
       commands[e.key]();

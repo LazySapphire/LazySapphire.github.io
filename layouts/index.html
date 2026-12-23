@@ -1,5 +1,7 @@
 {{ define "main" }}
   {{ $profile := .Site.Params.profile }}
+  {{ $library := .Site.GetPage "/collections" }}
+  {{ $libraryURL := printf "%s?view=overview" $library.RelPermalink }}
   <section class="hero">
     <div class="hero-copy">
       <p class="eyebrow" data-i18n="home.eyebrow">Personal Workspace</p>
@@ -7,7 +9,7 @@
       <p class="hero-text" data-i18n="home.headline">{{ $profile.headline }}</p>
       <div class="hero-actions">
         <a class="button primary" href="{{ "projects/" | relURL }}" data-i18n="nav.projects">Projects</a>
-        <a class="button" href="{{ "collections/" | relURL }}" data-i18n="section.collections.title">Personal Tech Library</a>
+        <a class="button" href="{{ $libraryURL }}" data-i18n="section.collections.title">Personal Tech Library</a>
         {{ with .Site.Params.social.github }}
           <a class="button ghost external-link" href="{{ . }}" target="_blank" rel="noopener noreferrer">
             <svg class="button-icon" viewBox="0 0 24 24" aria-hidden="true">
@@ -33,8 +35,8 @@
   {{ end }}
 
   <section class="section-grid" aria-label="Site sections" data-i18n-aria-label="home.sections">
-    {{ range slice (.Site.GetPage "/collections") (.Site.GetPage "/projects") (.Site.GetPage "/ai-games") }}
-      <a class="section-tile" href="{{ .RelPermalink }}">
+    {{ range slice $library (.Site.GetPage "/projects") (.Site.GetPage "/ai-games") }}
+      <a class="section-tile" href="{{ if eq .RelPermalink $library.RelPermalink }}{{ $libraryURL }}{{ else }}{{ .RelPermalink }}{{ end }}">
         <span class="section-title" data-i18n="section.{{ .Type }}.title">{{ .Title }}</span>
         <span class="section-desc" data-i18n="section.{{ .Type }}.description">{{ .Description | default .Summary }}</span>
       </a>

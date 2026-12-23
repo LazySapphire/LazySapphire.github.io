@@ -194,9 +194,32 @@
   const nav = document.querySelector(".site-nav");
 
   if (navToggle && nav) {
+    function closeMenus(target) {
+      for (const menu of nav.querySelectorAll(".nav-disclosure[open]")) {
+        if (!menu.contains(target)) menu.open = false;
+      }
+      if (!nav.contains(target) && !navToggle.contains(target)) {
+        nav.classList.remove("is-open");
+        navToggle.setAttribute("aria-expanded", "false");
+      }
+    }
+
     navToggle.addEventListener("click", () => {
       const isOpen = nav.classList.toggle("is-open");
       navToggle.setAttribute("aria-expanded", String(isOpen));
+    });
+    document.addEventListener("click", e => closeMenus(e.target.closest("a") ? null : e.target));
+    document.addEventListener("focusin", e => closeMenus(e.target));
+    document.addEventListener("keydown", e => {
+      if (e.key !== "Escape") return;
+      const menu = nav.querySelector(".nav-disclosure[open]");
+      if (menu) {
+        menu.open = false;
+        menu.querySelector("summary").focus();
+      } else if (nav.classList.contains("is-open")) {
+        closeMenus(null);
+        navToggle.focus();
+      }
     });
   }
 

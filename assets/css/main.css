@@ -177,24 +177,59 @@ a:hover {
 
 .nav-group {
   position: relative;
+  display: flex;
+  align-items: center;
+}
+
+.nav-group > .nav-link {
+  padding-right: 0.35rem;
+}
+
+.nav-disclosure > summary {
+  display: grid;
+  place-items: center;
+  width: 32px;
+  height: 40px;
+  cursor: pointer;
+  list-style: none;
+  border-radius: 6px;
+  color: var(--muted);
+}
+
+.nav-disclosure > summary::-webkit-details-marker {
+  display: none;
+}
+
+.nav-disclosure > summary::after {
+  content: "";
+  width: 7px;
+  height: 7px;
+  border: solid currentColor;
+  border-width: 0 1.5px 1.5px 0;
+  transform: translateY(-2px) rotate(45deg);
+}
+
+.nav-disclosure[open] > summary::after {
+  transform: translateY(2px) rotate(225deg);
+}
+
+.nav-disclosure > summary:hover,
+.nav-disclosure[open] > summary {
+  color: var(--text);
+  background: var(--surface);
 }
 
 .nav-children {
   position: absolute;
   right: 0;
   top: 100%;
-  display: none;
+  display: grid;
   min-width: 180px;
   padding: 0.75rem 0.4rem 0.4rem;
   border: 1px solid var(--line);
   border-radius: 8px;
   background: var(--surface);
   box-shadow: var(--shadow);
-}
-
-.nav-group:hover .nav-children,
-.nav-group:focus-within .nav-children {
-  display: grid;
 }
 
 .nav-child {
@@ -1376,9 +1411,23 @@ h2 {
     width: 100%;
   }
 
+  .nav-group {
+    display: block;
+  }
+
+  .nav-group > .nav-link {
+    width: calc(100% - 44px);
+  }
+
+  .nav-disclosure > summary {
+    position: absolute;
+    top: 0;
+    right: 0;
+    width: 44px;
+  }
+
   .nav-children {
     position: static;
-    display: grid;
     margin: 0 0 0.5rem 0.75rem;
     padding: 0.4rem;
     border: 0;

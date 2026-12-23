@@ -32,8 +32,8 @@
       <div class="intel-chips" id="intel-selected"></div>
       <button id="intel-reset" type="button" hidden>清除筛选</button>
     </div>
-    <div id="intel-results"></div>
-    <noscript>
+    {{/* Keep a usable directory until the interactive view renders successfully. */}}
+    <div id="intel-results">
       <div class="intel-topics">
         {{ range $library.directions }}
           <details class="intel-fallback">
@@ -50,7 +50,7 @@
           {{ end }}
         </ul>
       </details>
-    </noscript>
+    </div>
     <nav id="intel-archive" class="intel-archive" aria-label="独立栏目">{{ .Content }}</nav>
     <script id="intel-data" type="application/json">{{ $library | jsonify | safeJS }}</script>
   </section>

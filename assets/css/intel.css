@@ -7,9 +7,11 @@
   overflow-wrap: anywhere;
 }
 .intel [hidden] { display: none; }
-@media (scripting: none) {
-  .intel-search, .intel-bar, .intel-status { display: none !important; }
-}
+.intel:not(.is-ready) .intel-search,
+.intel:not(.is-ready) .intel-bar,
+.intel:not(.is-ready) .intel-status { display: none; }
+.intel:not(.is-ready) .intel-topics { margin: 1.5rem 0; align-items: start; }
+.intel summary { cursor: pointer; }
 .intel :is(button, input) { color: inherit; font: inherit; }
 .intel button { cursor: pointer; padding: 0; border: none; background: none; }
 .intel svg { width: 18px; height: 18px; fill: none; stroke: currentColor; stroke-width: 1.8; stroke-linecap: round; }

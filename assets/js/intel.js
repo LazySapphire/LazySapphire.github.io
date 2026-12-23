@@ -12,7 +12,7 @@ import { directionColor, renderGraph } from "./intel-graph.js";
     for (const name of [id, tag.name, ...(tag.aliases || [])]) aliases.set(norm(name), id);
   }
   const canonical = name => aliases.get(norm(name)) || norm(name);
-  const display = id => Object.hasOwn(tags, id) ? tags[id].name : id;
+  const display = id => Object.prototype.hasOwnProperty.call(tags, id) ? tags[id].name : id;
   const tagText = id => [id, display(id), ...(tags[id]?.aliases || [])].join(" ").toLowerCase();
   const byDate = (a, b) => String(b.date || b.year || "").localeCompare(String(a.date || a.year || ""));
   const frequencies = new Map();
@@ -187,7 +187,7 @@ import { directionColor, renderGraph } from "./intel-graph.js";
     const filters = get("selected");
     filters.replaceChildren();
     if (project) {
-      const name = Object.hasOwn(projects, project) ? projects[project].name : project;
+      const name = Object.prototype.hasOwnProperty.call(projects, project) ? projects[project].name : project;
       filters.append(drill(name + " ×", { project: "" }, "intel-chip"));
     }
     for (const id of tags) filters.append(chip(id, display(id) + " ×"));
@@ -274,4 +274,5 @@ import { directionColor, renderGraph } from "./intel-graph.js";
   };
   window.addEventListener("popstate", restore);
   restore();
+  get("results").closest(".intel").classList.add("is-ready");
 })();
